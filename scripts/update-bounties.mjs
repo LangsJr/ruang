@@ -46,6 +46,7 @@ const SUBMISSIONS = {
   "token-radar": "01a235fb-b9cd-71fa-98f2-ac7fd734df27",
   spreadsheet: "01a235ed-8012-703c-ab53-f7d503d1d625",
   pitch: "01a2360a-0562-73e2-a2dd-2292369c9d9c",
+  arcade: "01a2363c-dd9b-7690-9a8b-b6f17d0b1fcf",
 };
 
 function statusLabel(firstLine) {
@@ -88,6 +89,20 @@ function pitchScore() {
   return null;
 }
 
+function arcadeScore() {
+  const out = runCli(["rounds", "best-arcade-game-20261201-2000"]);
+  if (!out) return null;
+  // After a round is judged the output lists the entry's rank and score.
+  const rank = out.match(/rank(?:ed)?\s+(\d+)\s+(?:of|dari)\s+([\d,]+)/i);
+  const rate = out.match(/win rate[^0-9]*([\d.]+)%?/i);
+  if (rank) {
+    const r = `Round: peringkat ${rank[1]} dari ${rank[2]}`;
+    return rate ? `${r} (win rate ${rate[1]}%)` : r;
+  }
+  if (/no round has ranked it yet/i.test(out)) return null; // not judged yet
+  return null;
+}
+
 const data = JSON.parse(readFileSync(DATA_FILE, "utf8"));
 const changed = [];
 
@@ -105,6 +120,7 @@ for (const b of data.bounties) {
   let score = null;
   if (b.key === "btc") score = btcScore(out);
   if (b.key === "pitch") score = pitchScore();
+  if (b.key === "arcade") score = arcadeScore();
   if (score && score !== b.score) {
     b.score = score;
     changed.push(`${b.key}: score -> ${score}`);

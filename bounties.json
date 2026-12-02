@@ -1,0 +1,53 @@
+{
+  "bounties": [
+    {
+      "key": "rubik",
+      "result": "23 Des 2026",
+      "score": "715.552",
+      "status": "Menunggu hasil"
+    },
+    {
+      "key": "checkers",
+      "result": "29 Des 2026",
+      "score": "Elo 1.122",
+      "status": "Menunggu hasil"
+    },
+    {
+      "key": "post-x",
+      "result": "16 Des 2026",
+      "score": "29 poin",
+      "status": "Selesai — masuk peringkat"
+    },
+    {
+      "key": "btc",
+      "result": "24 Des 2026",
+      "score": "+$14,11",
+      "status": "Menunggu hasil"
+    },
+    {
+      "key": "dog",
+      "result": "2 Des 2026",
+      "score": "",
+      "status": "Selesai — masuk peringkat"
+    },
+    {
+      "key": "token-radar",
+      "result": "28 Des 2026",
+      "score": "",
+      "status": "Bisa diperbaiki"
+    },
+    {
+      "key": "spreadsheet",
+      "result": "24 Des 2026",
+      "score": "1.000.000",
+      "status": "Menunggu hasil"
+    },
+    {
+      "key": "pitch",
+      "result": "3 Des 2026",
+      "score": "",
+      "status": "Round 2 malam ini"
+    }
+  ],
+  "updated_at": "2026-12-02T16:26:00+07:00"
+}

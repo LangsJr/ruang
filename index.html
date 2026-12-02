@@ -244,6 +244,11 @@
       }
       footer b{color:var(--ink)}
 
+      .auto-note{
+        margin:18px 0 0;text-align:right;
+        font-size:.82rem;font-weight:600;color:var(--muted);
+      }
+
       @media (max-width:820px){
         .hero{grid-template-columns:1fr}
         .hero-text{padding:32px 26px 30px}
@@ -269,12 +274,12 @@
         <div class="hero-text">
           <p class="hero-kicker">Ruang Kerja · @langsjr</p>
           <h1>Selamat datang di <em>Ruang</em>, lang.</h1>
-          <p class="lede">Satu tempat untuk semua yang sedang kamu kejar: enam bounty make.fun yang sudah masuk, jadwal hasilnya, dan apa yang perlu disiapkan berikutnya.</p>
+          <p class="lede">Satu tempat untuk semua yang sedang kamu kejar: delapan bounty make.fun yang sudah masuk, jadwal hasilnya, dan apa yang perlu disiapkan berikutnya.</p>
           <div class="hero-stats">
-            <div class="stat"><b>6</b><span>Bounty masuk</span></div>
-            <div class="stat"><b>6</b><span>Repo publik</span></div>
-            <div class="stat"><b>$1.777</b><span>Total hadiah*</span></div>
-            <div class="stat"><b>16 Des</b><span>Hasil terdekat</span></div>
+            <div class="stat"><b>8</b><span>Bounty masuk</span></div>
+            <div class="stat"><b>8</b><span>Repo publik</span></div>
+            <div class="stat"><b>$1.929</b><span>Total hadiah*</span></div>
+            <div class="stat"><b>3 Des</b><span>Hasil terdekat</span></div>
           </div>
           <p class="hero-clock"><span class="dot" aria-hidden="true"></span><span id="clock">Memuat jam WIB…</span></p>
         </div>
@@ -287,34 +292,38 @@
       <div class="today" role="region" aria-label="Fokus hari ini">
         <span class="badge">Hari ini</span>
         <div class="today-main">
-          <h2>Balapan BTC Scalp — menunggu dev grade</h2>
-          <p>Rabu, 2 Des 2026 · 17.15–21.15 WIB. Replay lokal bot ini +$14,11 (168 trade, drawdown 0,83%), tapi yang menentukan ikut balapan adalah dev grade server (harus &gt; $0) — hasilnya dicek pagi ini pukul 08.00 WIB. Syarat race: minimal 20 trade, drawdown maksimal 25%.</p>
+          <h2>Balapan BTC Scalp malam ini</h2>
+          <p>Rabu, 2 Des 2026 · balapan live 17.15–21.15 WIB. Dev grade server lolos (PnL dev +$14,11). Hasil diumumkan 24 Des 2026.</p>
         </div>
         <div class="today-count">
-          <div class="cd" id="race-countdown">—</div>
-          <div class="cd-label" id="race-label">menuju start balapan</div>
+          <div class="cd" id="race-countdown">--:--:--</div>
+          <div class="cd-label" id="race-label">balapan dimulai 17.15 WIB · hasil 24 Des 2026</div>
         </div>
       </div>
+
+      <!-- AUTO UPDATE -->
+      <p class="auto-note" id="js-updated">Diperbarui otomatis: 2 Desember 2026, 16.26 WIB</p>
 
       <!-- BOUNTIES -->
       <section aria-labelledby="meja-title">
         <div class="sec-head">
           <h2 id="meja-title">Di Meja Kerja</h2>
-          <p>Enam entry make.fun, semuanya sudah terkirim dan lolos semua pemeriksaan.</p>
+          <p>Delapan entry make.fun, semuanya sudah terkirim dan lolos semua pemeriksaan.</p>
         </div>
         <div class="sec-rule"></div>
 
         <div class="filters" role="group" aria-label="Filter bounty">
-          <button type="button" data-filter="all" aria-pressed="true">Semua (6)</button>
+          <button type="button" data-filter="all" aria-pressed="true">Semua (8)</button>
           <button type="button" data-filter="today" aria-pressed="false">Fokus hari ini (1)</button>
           <button type="button" data-filter="wait" aria-pressed="false">Menunggu hasil (4)</button>
+          <button type="button" data-filter="done" aria-pressed="false">Selesai (2)</button>
           <button type="button" data-filter="open" aria-pressed="false">Masih bisa diperbaiki (1)</button>
         </div>
 
         <div class="grid" id="card-grid">
 
           <!-- BTC -->
-          <article class="card" data-cat="today">
+          <article class="card" data-cat="wait" data-bounty="btc">
             <div class="card-top">
               <div class="card-icon ic-terra" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
@@ -323,14 +332,14 @@
                 <h3>BTC Scalp Race</h3>
                 <div class="cat">Trading Bot · Live Race</div>
               </div>
-              <span class="pill pill-today">Hari ini</span>
+              <span class="pill pill-wait js-status">Menunggu hasil</span>
             </div>
-            <p class="desc">Bot scalping BTC di bar 1 menit: inti trend (rezim 120 bar) plus sleeve momentum. Modal awal 1.000 USDC, long only. Balapan live 4 jam sore ini kalau dev grade server lolos (&gt; $0).</p>
-            <div class="metric"><b>+$14,11</b><span>PnL replay lokal · 168 trade · drawdown maks 0,83%</span></div>
+            <p class="desc">Bot scalping BTC di bar 1 menit: inti trend (rezim 120 bar) plus sleeve momentum. Modal awal 1.000 USDC, long only. Dev grade server lolos (PnL dev +$14,11) dan balapan live 4 jam malam ini 17.15–21.15 WIB — hasil diumumkan 24 Des.</p>
+            <div class="metric"><b class="js-score">+$14,11</b><span>PnL replay lokal · 168 trade · drawdown maks 0,83%</span></div>
             <div class="meta">
               <div><span>Dikirim</span><b>1 Des 2026</b></div>
               <div><span>Balapan</span><b>2 Des · 17.15 WIB</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-24">24 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-24">24 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/btc-scalp-race" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -338,7 +347,7 @@
           </article>
 
           <!-- Token Radar -->
-          <article class="card" data-cat="open">
+          <article class="card" data-cat="open" data-bounty="token-radar">
             <div class="card-top">
               <div class="card-icon ic-green" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg>
@@ -347,14 +356,14 @@
                 <h3>Token Launch Radar</h3>
                 <div class="cat">Dashboard · Data</div>
               </div>
-              <span class="pill pill-open">Bisa diperbaiki</span>
+              <span class="pill pill-open js-status">Bisa diperbaiki</span>
             </div>
-            <p class="desc">240 protokol pre-token diperingkat dari snapshot DefiLlama: nilai tersirat dari TVL, pertumbuhan 7 hari, umur tanpa token, jumlah chain, dan kategori — plus 7 langkah farming per protokol. Dashboard gelap, bisa diurutkan dan difilter.</p>
-            <div class="metric"><b>$767 jt</b><span>nilai tersirat peringkat 1 · Steakhouse Financial</span></div>
+            <p class="desc">240 protokol pre-token diperingkat dari snapshot DefiLlama: nilai tersirat dari TVL, pertumbuhan 7 hari, umur tanpa token, jumlah chain, dan kategori — plus 7 langkah farming per protokol. Entry sudah diperbaiki dan disubmit ulang 2 Des: farm plan lebih bervariasi, detail view menampilkan semua faktor model, dan ada screenshot ke-4. Dashboard gelap, bisa diurutkan dan difilter.</p>
+            <div class="metric"><b class="js-score">$767 jt</b><span>nilai tersirat peringkat 1 · Steakhouse Financial</span></div>
             <div class="meta">
               <div><span>Dikirim</span><b>2 Des 2026</b></div>
               <div><span>Deadline</span><b>14 Des 2026</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-28">28 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-28">28 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/token-radar" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -362,7 +371,7 @@
           </article>
 
           <!-- Rubik -->
-          <article class="card" data-cat="wait">
+          <article class="card" data-cat="wait" data-bounty="rubik">
             <div class="card-top">
               <div class="card-icon ic-mustard" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
@@ -371,14 +380,14 @@
                 <h3>Rubik's Cube Solver</h3>
                 <div class="cat">Algoritma · Solver</div>
               </div>
-              <span class="pill pill-wait">Menunggu hasil</span>
+              <span class="pill pill-wait js-status">Menunggu hasil</span>
             </div>
             <p class="desc">Solver dua fase Kociemba dengan anggaran node deterministik: 6 rotasi × 3 jt node plus kubus invers 3 sumbu × 1 jt node. Lolos 10/10 soal latihan, panjang solusi 16–20 langkah.</p>
-            <div class="metric"><b>715.552</b><span>skor latihan · baseline house ±564.980</span></div>
+            <div class="metric"><b class="js-score">715.552</b><span>skor latihan · baseline house ±564.980</span></div>
             <div class="meta">
               <div><span>Dikirim</span><b>1 Des 2026</b></div>
               <div><span>Fase final</span><b>2 Des 2026</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-23">23 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-23">23 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/Rubiks-cube-solver" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -386,7 +395,7 @@
           </article>
 
           <!-- Checkers -->
-          <article class="card" data-cat="wait">
+          <article class="card" data-cat="wait" data-bounty="checkers">
             <div class="card-top">
               <div class="card-icon ic-green" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
@@ -395,14 +404,14 @@
                 <h3>Tiny Checkers Engine</h3>
                 <div class="cat">Engine · 4 KB Python</div>
               </div>
-              <span class="pill pill-wait">Menunggu hasil</span>
+              <span class="pill pill-wait js-status">Menunggu hasil</span>
             </div>
             <p class="desc">Mesin dam terkuat dalam 4 KB Python: alpha-beta, tabel transposisi, dan quiescence search dengan anggaran node tetap menurut jumlah bidak, pendalaman iteratif sampai kedalaman 14.</p>
-            <div class="metric"><b>Elo 1.122</b><span>latihan trial-0 · 4 menang / 14 seri / 6 kalah dari 24 game</span></div>
+            <div class="metric"><b class="js-score">Elo 1.122</b><span>latihan trial-0 · 4 menang / 14 seri / 6 kalah dari 24 game</span></div>
             <div class="meta">
               <div><span>Dikirim</span><b>1 Des 2026</b></div>
               <div><span>Batas ukuran</span><b>4.096 byte</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-29">29 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-29">29 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/tiny-checkers" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -410,7 +419,7 @@
           </article>
 
           <!-- Snake -->
-          <article class="card" data-cat="wait">
+          <article class="card" data-cat="done" data-bounty="post-x">
             <div class="card-top">
               <div class="card-icon ic-terra" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
@@ -419,14 +428,14 @@
                 <h3>Agent Builds a Game — Snake</h3>
                 <div class="cat">Game · Post X</div>
               </div>
-              <span class="pill pill-wait">Menunggu hasil</span>
+              <span class="pill pill-wait js-status">Selesai — masuk peringkat</span>
             </div>
-            <p class="desc">Game Snake yang dibangun agent dari satu prompt, diposting sebagai video vertikal 36 detik di X. Skor bounty = views + 10× (likes + reposts + quotes + replies).</p>
-            <div class="metric"><b>36 detik</b><span>video gameplay 1080×1920 di @Langs0j</span></div>
+            <p class="desc">Game Snake yang dibangun agent dari satu prompt, diposting sebagai video vertikal 36 detik di X. Skor bounty = views + 10× (likes + reposts + quotes + replies). Skor akhir sudah keluar: masuk klasemen tanpa hadiah.</p>
+            <div class="metric"><b class="js-score">29 poin</b><span>9 views · 1 like · 0 balasan · 1 repost · 0 quote — masuk klasemen, tanpa hadiah</span></div>
             <div class="meta">
-              <div><span>Dikirim</span><b>2 Des 2026</b></div>
+              <div><span>Dikirim</span><b>1 Des 2026</b></div>
               <div><span>Platform</span><b>X (video)</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-16">16 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-16">16 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/agent-builds-a-game" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -435,7 +444,7 @@
           </article>
 
           <!-- Dog -->
-          <article class="card" data-cat="wait">
+          <article class="card" data-cat="done" data-bounty="dog">
             <div class="card-top">
               <div class="card-icon ic-mustard" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5c-2.5-1.8-6-1-7.5 1.5C2 8.5 3 12 5 13.5c1 .8 2.2 1 3.5.5"/><path d="M13 4.5c2.5-1.8 6-1 7.5 1.5C22 8.5 21 12 19 13.5c-1 .8-2.2 1-3.5.5"/><circle cx="12" cy="14" r="7.5"/><circle cx="9.2" cy="12.5" r=".6" fill="currentColor"/><circle cx="14.8" cy="12.5" r=".6" fill="currentColor"/><path d="M10.8 15.2h2.4l-1.2 1.6z" fill="currentColor" stroke="none"/><path d="M9.5 18.5c.8.7 1.6 1 2.5 1s1.7-.3 2.5-1"/></svg>
@@ -444,17 +453,65 @@
                 <h3>Cutest Dog Picture Showdown</h3>
                 <div class="cat">Gambar AI · Kontes</div>
               </div>
-              <span class="pill pill-wait">Menunggu hasil</span>
+              <span class="pill pill-wait js-status">Selesai — masuk peringkat</span>
             </div>
             <p class="desc">Potret anak golden retriever: mata besar, lidah menjulur, syal rajut sage kecil, cahaya golden hour. Dinilai head-to-head oleh juri AI (kelucuan, pesona, komposisi, craft, orisinalitas) — pemenang mengambil semua.</p>
-            <div class="metric"><b>896 × 896</b><span>PNG 1.012.562 byte · lolos gerbang ≤1 MiB</span></div>
+            <div class="metric"><b class="js-score">896 × 896</b><span>PNG 1.012.562 byte · lolos gerbang ≤1 MiB</span></div>
             <div class="meta">
-              <div><span>Dikirim</span><b>2 Des 2026</b></div>
+              <div><span>Dikirim</span><b>1 Des 2026</b></div>
               <div><span>Format</span><b>Swiss + playoff</b></div>
-              <div class="due"><span>Hasil</span><b data-due="2026-12-23">23 Des 2026</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-02">2 Des 2026</b></div>
             </div>
             <div class="card-links">
               <a href="https://github.com/LangsJr/cutest-dog-picture" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+
+          <!-- Spreadsheet -->
+          <article class="card" data-cat="wait" data-bounty="spreadsheet">
+            <div class="card-top">
+              <div class="card-icon ic-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/></svg>
+              </div>
+              <div>
+                <h3>Tiny Spreadsheet</h3>
+                <div class="cat">Evaluator · Satu File</div>
+              </div>
+              <span class="pill pill-wait js-status">Menunggu hasil</span>
+            </div>
+            <p class="desc">Evaluator spreadsheet mungil dalam satu file main.ts: referensi dan rentang, aritmetika, %, perbandingan, IF, SUM, AVERAGE, MIN, MAX, COUNT, VLOOKUP, INDEX, MATCH, CONCAT, LEFT, RIGHT, LEN, tanggal, dan error termasuk #CIRC!. Menulis values.txt per instance — semua atau tidak sama sekali per instance.</p>
+            <div class="metric"><b class="js-score">1.000.000</b><span>skor latihan · 10/10 instance, 801 sel rumus tepat · baseline house 300.000</span></div>
+            <div class="meta">
+              <div><span>Dikirim</span><b>2 Des 2026</b></div>
+              <div><span>Ukuran repo</span><b>8.180 byte</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-24">24 Des 2026</b></div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/LangsJr/tiny-spreadsheet" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+
+          <!-- Pitch -->
+          <article class="card" data-cat="today" data-bounty="pitch">
+            <div class="card-top">
+              <div class="card-icon ic-terra" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <h3>Pitch a Game in One Line</h3>
+                <div class="cat">Pitch · 140 Karakter</div>
+              </div>
+              <span class="pill pill-today js-status">Round 2 malam ini</span>
+            </div>
+            <p class="desc">Satu kalimat, 140 karakter, untuk menjual ide game ke publisher. Pitch-nya: kamu bukan hero-nya — kamu adalah save point terakhir di RPG yang sekarat, dan kamu yang memilih siapa yang boleh mencoba lagi. Juri AI membandingkan entry berpasangan soal orisinalitas, kejelasan, dan daya tarik.</p>
+            <div class="metric"><b class="js-score">136 karakter</b><span>pitch “LAST SAVE POINT” · blind rounds, 3 ronde</span></div>
+            <div class="meta">
+              <div><span>Dikirim</span><b>2 Des 2026</b></div>
+              <div><span>Round 2</span><b>2 Des · 22.09 WIB</b></div>
+              <div class="due"><span>Hasil</span><b class="js-result" data-due="2026-12-03">3 Des 2026</b></div>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/LangsJr/pitch-a-game-in-one-line" target="_blank" rel="noopener">Repo GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
             </div>
           </article>
 
@@ -470,9 +527,15 @@
         <div class="sec-rule"></div>
         <div class="timeline">
           <div class="tl-row">
-            <div class="tl-date">16 Des<small>Rabu</small></div>
+            <div class="tl-date">3 Des<small>Kamis</small></div>
             <div class="tl-marker hot"><i></i></div>
-            <div class="tl-body"><b>Agent Builds a Game — Snake</b><p>Hasil pertama yang keluar. Ditentukan views dan engagement post X.</p></div>
+            <div class="tl-body"><b>Pitch a Game in One Line</b><p>Final: deadline 08.10 WIB. Round 2 dinilai malam ini (cutoff 22.09 WIB); setelah itu peringkat terlihat dan kalimatnya masih bisa dipertajam.</p></div>
+            <div class="tl-count" data-due="2026-12-03">—</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-date">16 Des<small>Rabu</small></div>
+            <div class="tl-marker"><i></i></div>
+            <div class="tl-body"><b>Agent Builds a Game — Snake</b><p>Skor akhir sudah keluar: 29 poin (9 views, 1 like, 1 repost) — masuk klasemen tanpa hadiah. Leaderboard final diumumkan hari ini.</p></div>
             <div class="tl-count" data-due="2026-12-16">—</div>
           </div>
           <div class="tl-row">
@@ -484,13 +547,13 @@
           <div class="tl-row">
             <div class="tl-date">24 Des<small>Kamis</small></div>
             <div class="tl-marker"><i></i></div>
-            <div class="tl-body"><b>BTC Scalp Race</b><p>Hasil balapan diumumkan — balapannya sendiri sore ini, bila dev grade server lolos.</p></div>
+            <div class="tl-body"><b>BTC Scalp Race + Tiny Spreadsheet</b><p>Dua pengumuman di hari yang sama: hasil balapan BTC dan skor spreadsheet (latihan 1.000.000 vs baseline house 300.000).</p></div>
             <div class="tl-count" data-due="2026-12-24">—</div>
           </div>
           <div class="tl-row">
             <div class="tl-date">28 Des<small>Senin</small></div>
             <div class="tl-marker"><i></i></div>
-            <div class="tl-body"><b>Token Launch Radar</b><p>Hadiah terbesar: $1.000 untuk juara 1 dari total $1.325.</p></div>
+            <div class="tl-body"><b>Token Launch Radar</b><p>Hadiah terbesar: $1.000 untuk juara 1 dari total $1.325. Entry sudah diperbaiki dan disubmit ulang 2 Des.</p></div>
             <div class="tl-count" data-due="2026-12-28">—</div>
           </div>
           <div class="tl-row">
@@ -512,19 +575,24 @@
           <div class="note">
             <span class="tag tag-open">Peluang terbuka</span>
             <h3>Token Radar masih bisa naik kelas</h3>
-            <p>Deadline bounty ini baru Senin, 14 Des 2026 pukul 17.00 WIB, dan kuota submit masih tersisa 9 dari 10. Versi sekarang sudah deterministik dan mencakup 40/40 watchlist — masih ada ruang untuk mempertajam model nilai atau tampilan dashboard sebelum batas akhir.</p>
+            <p>Deadline bounty ini baru Senin, 14 Des 2026 pukul 17.00 WIB, dan kuota submit masih tersisa 8 dari 10. Versi sekarang sudah diperbaiki dan disubmit ulang 2 Des (farm plan lebih bervariasi, detail view menampilkan semua faktor model) — masih ada ruang untuk mempertajam sebelum batas akhir.</p>
+          </div>
+          <div class="note">
+            <span class="tag tag-open">Malam ini</span>
+            <h3>Round 2 Pitch a Game, 22.09 WIB</h3>
+            <p>Entry “LAST SAVE POINT” (136 karakter) ikut dari round 2 — setelah round ini, peringkatnya terlihat dan kalimatnya masih bisa dipertajam sebelum final besok pagi, 3 Des pukul 08.10 WIB.</p>
           </div>
           <div class="note accent">
             <span class="tag">Keputusan</span>
             <h3>Satu bounty sengaja dilewati</h3>
-            <p>“Bounty Contributed Daily” dilewati pada 2 Des: skornya menuntut pendanaan bounty sendiri dengan USDC sungguhan, sementara total hadiahnya hanya $100 dan juara 1 cuma $20. Enam entry yang sudah masuk tidak terpengaruh.</p>
+            <p>“Bounty Contributed Daily” dilewati pada 2 Des: skornya menuntut pendanaan bounty sendiri dengan USDC sungguhan, sementara total hadiahnya hanya $100 dan juara 1 cuma $20. Delapan entry yang sudah masuk tidak terpengaruh.</p>
           </div>
         </div>
       </section>
 
       <footer>
         <div><b>Ruang</b> · ruang kerja lang (@langsjr di make.fun · LangsJr di GitHub)</div>
-        <div>*Total hadiah dari 5 bounty yang mengumumkan pool-nya; pool Rubik's Cube Solver tidak diumumkan di sini.</div>
+        <div>*Total hadiah dari 7 bounty yang mengumumkan pool-nya; pool Rubik's Cube Solver tidak diumumkan di sini.</div>
       </footer>
 
     </div>
@@ -549,6 +617,32 @@
         tickClock();
         setInterval(tickClock, 1000);
 
+        // Race countdown: BTC race runs 2026-12-02 10:15-14:15 UTC (17.15-21.15 WIB).
+        var RACE_START = Date.parse('2026-12-02T10:15:00Z');
+        var RACE_END = Date.parse('2026-12-02T14:15:00Z');
+        function tickRace(){
+          var el = document.getElementById('race-countdown');
+          var lab = document.getElementById('race-label');
+          if(!el) return;
+          var now = Date.now();
+          if(now < RACE_START){
+            var s = Math.floor((RACE_START - now) / 1000);
+            var h = String(Math.floor(s / 3600)).padStart(2, '0');
+            var m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+            var ss = String(s % 60).padStart(2, '0');
+            el.textContent = h + ':' + m + ':' + ss;
+            if(lab) lab.textContent = 'balapan dimulai 17.15 WIB · hasil 24 Des 2026';
+          } else if(now < RACE_END){
+            el.textContent = 'LIVE';
+            if(lab) lab.textContent = 'balapan berlangsung · berakhir 21.15 WIB';
+          } else {
+            el.textContent = 'Selesai';
+            if(lab) lab.textContent = 'balapan berakhir · hasil 24 Des 2026';
+          }
+        }
+        tickRace();
+        setInterval(tickRace, 1000);
+
         // Countdown helper: days remaining in WIB terms (date-only compare)
         function wibToday(){
           var parts = new Intl.DateTimeFormat('en-CA',{timeZone:WIB,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -570,32 +664,6 @@
           el.textContent = n > 1 ? n + ' hari lagi' : n === 1 ? 'besok' : n === 0 ? 'hari ini' : 'sudah lewat';
         });
 
-        // BTC race countdown: start 2026-12-02T10:15:00Z, end 14:15:00Z
-        var raceEl = document.getElementById('race-countdown');
-        var raceLabel = document.getElementById('race-label');
-        var start = Date.UTC(2026,11,2,10,15,0);
-        var end = Date.UTC(2026,11,2,14,15,0);
-        function pad(n){ return (n<10?'0':'')+n; }
-        function tickRace(){
-          var now = Date.now();
-          var target, label;
-          if(now < start){ target = start; label = 'menuju start balapan · 17.15 WIB'; }
-          else if(now < end){ target = end; label = 'balapan sedang berjalan · selesai 21.15 WIB'; }
-          else{
-            raceEl.textContent = 'Selesai';
-            raceLabel.textContent = 'balapan berakhir · hasil 24 Des 2026';
-            return;
-          }
-          var diff = target - now;
-          var h = Math.floor(diff/3600000);
-          var m = Math.floor(diff%3600000/60000);
-          var s = Math.floor(diff%60000/1000);
-          raceEl.textContent = pad(h)+':'+pad(m)+':'+pad(s);
-          raceLabel.textContent = label;
-        }
-        tickRace();
-        setInterval(tickRace, 1000);
-
         // Filters
         var buttons = document.querySelectorAll('.filters button');
         var cards = document.querySelectorAll('#card-grid .card');
@@ -609,6 +677,36 @@
             });
           });
         });
+        // Auto-update: refresh card status/score/result from bounties.json.
+        // Falls back silently to the hardcoded values when the fetch fails.
+        (function autoUpdate(){
+          var updatedEl = document.getElementById('js-updated');
+          fetch('bounties.json', {cache: 'no-store'}).then(function(r){
+            if(!r.ok) throw new Error('bad status ' + r.status);
+            return r.json();
+          }).then(function(data){
+            if(!data || !Array.isArray(data.bounties)) return;
+            data.bounties.forEach(function(b){
+              var card = document.querySelector('[data-bounty="' + b.key + '"]');
+              if(!card) return;
+              var st = card.querySelector('.js-status');
+              if(st && b.status) st.textContent = b.status;
+              var sc = card.querySelector('.js-score');
+              if(sc && b.score) sc.textContent = b.score;
+              var rs = card.querySelector('.js-result');
+              if(rs && b.result) rs.textContent = b.result;
+            });
+            if(updatedEl && data.updated_at){
+              try{
+                var fmt = new Intl.DateTimeFormat('id-ID',{
+                  timeZone: WIB, day:'numeric', month:'long', year:'numeric',
+                  hour:'2-digit', minute:'2-digit', hour12:false
+                });
+                updatedEl.textContent = 'Diperbarui otomatis: ' + fmt.format(new Date(data.updated_at)).replace(/\./g,':') + ' WIB';
+              }catch(e){ /* keep the hardcoded text */ }
+            }
+          }).catch(function(){ /* keep the hardcoded values */ });
+        })();
       })();
     </script>
   </body>

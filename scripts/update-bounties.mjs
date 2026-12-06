@@ -49,6 +49,7 @@ const SUBMISSIONS = {
   arcade: "01a2363c-dd9b-7690-9a8b-b6f17d0b1fcf",
   "news-image": "01a24c90-86c1-7715-8cab-40b0679bfcd9",
   "word-game": "01a24c9f-65a6-727f-8bf9-a2c707c399f3",
+  "space-game": "01a24cae-5aeb-7589-bb94-d05a22e289ae",
 };
 
 function statusLabel(firstLine) {

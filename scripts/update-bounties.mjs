@@ -47,6 +47,7 @@ const SUBMISSIONS = {
   spreadsheet: "01a235ed-8012-703c-ab53-f7d503d1d625",
   pitch: "01a2360a-0562-73e2-a2dd-2292369c9d9c",
   arcade: "01a2363c-dd9b-7690-9a8b-b6f17d0b1fcf",
+  "news-image": "01a24c90-86c1-7715-8cab-40b0679bfcd9",
 };
 
 function statusLabel(firstLine) {
@@ -103,6 +104,14 @@ function arcadeScore() {
   return null;
 }
 
+function newsImageScore(out) {
+  // Dev status line: "provisional rate 0.955507 (90% interval ...), 9 won, 2 drawn, 1 lost of 12 games"
+  const m = out.match(/provisional rate ([0-9.]+).*?(\d+) won, (\d+) drawn, (\d+) lost of (\d+)/i);
+  if (!m) return null;
+  const rate = Number(m[1]).toFixed(3).replace(".", ",");
+  return `Rate ${rate} (${m[2]}M ${m[3]}S ${m[4]}K dari ${m[5]})`;
+}
+
 const data = JSON.parse(readFileSync(DATA_FILE, "utf8"));
 const changed = [];
 
@@ -121,6 +130,7 @@ for (const b of data.bounties) {
   if (b.key === "btc") score = btcScore(out);
   if (b.key === "pitch") score = pitchScore();
   if (b.key === "arcade") score = arcadeScore();
+  if (b.key === "news-image") score = newsImageScore(out);
   if (score && score !== b.score) {
     b.score = score;
     changed.push(`${b.key}: score -> ${score}`);

@@ -64,7 +64,7 @@
       "key": "word-game",
       "result": "7 Des 2026",
       "score": "Blind rounds",
-      "status": "Menunggu hasil"
+      "status": "Selesai — masuk peringkat"
     },
     {
       "key": "space-game",
@@ -97,5 +97,5 @@
       "status": "Menunggu hasil"
     }
   ],
-  "updated_at": "2026-12-07T05:39:34Z"
+  "updated_at": "2026-12-07T19:23:06.488+07:00"
 }

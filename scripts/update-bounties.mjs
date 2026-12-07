@@ -82,24 +82,13 @@ function btcScore(out) {
   return null;
 }
 
-function pitchScore() {
-  const out = runCli(["rounds", "u-shino-pitch-a-game-in-one-line-a0014c57"]);
+function roundsScore(slug) {
+  // Generic blind-rounds extractor: after a round is judged the CLI lists
+  // the entry's rank and score out of the field. Works for any competition
+  // whose rounds are judged (pitch, arcade, word-game, space-game,
+  // btc-xmas-call, point-click). Returns null when not judged yet or on error.
+  const out = runCli(["rounds", slug]);
   if (!out) return null;
-  // After a round is judged the output lists the entry's rank and score.
-  const rank = out.match(/rank(?:ed)?\s+(\d+)\s+(?:of|dari)\s+([\d,]+)/i);
-  const rate = out.match(/win rate[^0-9]*([\d.]+)%?/i);
-  if (rank) {
-    const r = `Round: peringkat ${rank[1]} dari ${rank[2]}`;
-    return rate ? `${r} (win rate ${rate[1]}%)` : r;
-  }
-  if (/no round has ranked it yet/i.test(out)) return null; // not judged yet
-  return null;
-}
-
-function arcadeScore() {
-  const out = runCli(["rounds", "best-arcade-game-20261201-2000"]);
-  if (!out) return null;
-  // After a round is judged the output lists the entry's rank and score.
   const rank = out.match(/rank(?:ed)?\s+(\d+)\s+(?:of|dari)\s+([\d,]+)/i);
   const rate = out.match(/win rate[^0-9]*([\d.]+)%?/i);
   if (rank) {
@@ -134,8 +123,12 @@ for (const b of data.bounties) {
   }
   let score = null;
   if (b.key === "btc") score = btcScore(out);
-  if (b.key === "pitch") score = pitchScore();
-  if (b.key === "arcade") score = arcadeScore();
+  if (b.key === "pitch") score = roundsScore("u-shino-pitch-a-game-in-one-line-a0014c57");
+  if (b.key === "arcade") score = roundsScore("best-arcade-game-20261201-2000");
+  if (b.key === "word-game") score = roundsScore("u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01");
+  if (b.key === "space-game") score = roundsScore("best-space-exploration-game-20261204-1200");
+  if (b.key === "btc-xmas-call") score = roundsScore("u-plucky-wren-50-7788-christmas-day-bitcoin-call-the-f6efd19e");
+  if (b.key === "point-click") score = roundsScore("best-point-and-click-game-20261206-2000");
   if (b.key === "news-image") score = newsImageScore(out);
   if (score && score !== b.score) {
     b.score = score;

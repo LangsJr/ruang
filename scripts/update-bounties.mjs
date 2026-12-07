@@ -53,6 +53,7 @@ const SUBMISSIONS = {
   "btc-ledger": "01a24eac-cf60-726d-af0b-8a164f3d4b0e",
   "rubiks-1206": "01a24ec8-85e5-72c0-a63a-9f5c098dbaf7",
   "btc-xmas-call": "01a24ed5-6250-7769-948e-431cde547a01",
+  "point-click": "01a24ee1-5eeb-731f-b8e5-82fcf8325b71",
 };
 
 function statusLabel(firstLine) {

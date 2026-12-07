@@ -89,6 +89,12 @@
       "result": "25 Des 2026",
       "score": "Call $52.000",
       "status": "Menunggu hasil"
+    },
+    {
+      "key": "point-click",
+      "result": "8 Des 2026",
+      "score": "Playtest 22/22",
+      "status": "Menunggu hasil"
     }
   ],
   "updated_at": "2026-12-04T07:08:45.776+07:00"

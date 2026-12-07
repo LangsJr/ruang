@@ -50,7 +50,8 @@ const SUBMISSIONS = {
   "news-image": "01a24c90-86c1-7715-8cab-40b0679bfcd9",
   "word-game": "01a24c9f-65a6-727f-8bf9-a2c707c399f3",
   "space-game": "01a24cae-5aeb-7589-bb94-d05a22e289ae",
-  "btc-ledger": "01a24cc8-047e-73fc-9a05-8492694d35df",
+  "btc-ledger": "01a24eac-cf60-726d-af0b-8a164f3d4b0e",
+  "rubiks-1206": "01a24ec8-85e5-72c0-a63a-9f5c098dbaf7",
 };
 
 function statusLabel(firstLine) {

@@ -58,7 +58,7 @@
       "key": "news-image",
       "result": "22 Des 2026",
       "score": "Rate 0,956 (9M 2S 1K dari 12)",
-      "status": "Menunggu hasil"
+      "status": "Selesai — masuk peringkat"
     },
     {
       "key": "word-game",
@@ -88,7 +88,7 @@
       "key": "btc-xmas-call",
       "result": "25 Des 2026",
       "score": "Call $52.000",
-      "status": "Menunggu hasil"
+      "status": "Selesai — masuk peringkat"
     },
     {
       "key": "point-click",
@@ -97,5 +97,5 @@
       "status": "Menunggu hasil"
     }
   ],
-  "updated_at": "2026-12-08T07:08:52.147+07:00"
+  "updated_at": "2026-12-08T19:23:09.528+07:00"
 }
